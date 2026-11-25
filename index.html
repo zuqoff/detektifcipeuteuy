@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a3a">
+<title>Detektif Cipeuteuy: Petualangan Literasi</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{colors:{ink:'#140a3a',deep:'#2a1b6b',mist:'#f1ecff',lamp:'#ffd166',moss:'#2ec27e',ember:'#ff5d6c'}}}}</script>
+<style>
+html{background:#140a3a}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 8%,#6a2bd655,transparent 38%),radial-gradient(circle at 90% 88%,#0ea5e944,transparent 38%),radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fffb,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a8,transparent),#140a3a;background-size:auto,auto,170px 110px,130px 130px,230px 170px,auto}
+h1,h2,.fd,.toon{font-family:'Baloo 2',system-ui,sans-serif}
+.toon{font-weight:800;color:var(--ac,#ffd166);-webkit-text-stroke:6px #05021a;paint-order:stroke fill;text-shadow:0 5px 0 #05021a;line-height:1.1}
+html .text-lamp{color:#ffd166}
+html .bg-deep{background:#2a1b6b;border:3px solid #7d6bff;box-shadow:0 6px 0 var(--ac,#05021a)}
+header .bg-deep{box-shadow:0 3px 0 #05021a}
+.pr{background:#ff8a1f;color:#fff;text-shadow:0 2px 0 #0003;border:3px solid #05021a;box-shadow:0 6px 0 #b8560a,inset 0 3px 0 #ffc27a;transition:transform .1s,box-shadow .1s}
+.pr:active{transform:translateY(5px);box-shadow:0 1px 0 #b8560a,inset 0 3px 0 #ffc27a}
+.se{background:#34228a;border:3px solid #05021a;box-shadow:0 5px 0 #05021a;transition:transform .1s,box-shadow .1s}
+.se:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #05021a}
+@media(hover:hover){.se:hover:not(:disabled){background:color-mix(in srgb,var(--ac,#ff9f1c) 35%,#34228a)}}
+.orb3d{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:3px solid #05021a;background:var(--c);background:radial-gradient(circle at 30% 24%,#fffa 0 13%,transparent 14%),radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 72%,#000));box-shadow:0 6px 0 #05021a,inset -6px -8px 0 #0002}
+.orb3d>b{font-weight:400;text-shadow:0 3px 0 #0003}
+.orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;border:3px solid #05021a;background:var(--c);background:radial-gradient(circle at 30% 24%,#fffa 0 13%,transparent 14%),radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 72%,#000));box-shadow:0 8px 0 #05021a,inset -8px -10px 0 #0002;animation:bob 7s ease-in-out infinite}
+.ring::after{content:"";position:absolute;left:-28%;right:-28%;top:38%;height:24%;border:5px solid #ffd166;border-radius:50%;box-shadow:0 0 0 3px #05021a;transform:rotate(-20deg)}
+input,textarea{font-size:16px}
+.talk{animation:tk .35s ease-in-out infinite}@keyframes tk{50%{transform:scale(1.08) rotate(-4deg)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border:2px solid #05021a;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.found{background:#2ec27e66!important;text-decoration:none!important}
+.bad{background:#ff5d6c66!important;text-decoration:line-through!important}
+button:disabled{cursor:default}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+</style>
+</head>
+<body class="text-mist min-h-screen">
+<div aria-hidden="true"><i class="orb ring" style="--c:#ff8fab;width:120px;height:120px;left:-44px;top:150px"></i><i class="orb" style="--c:#4cc9f0;width:80px;height:80px;right:-26px;top:300px;animation-delay:-2s"></i><i class="orb" style="--c:#ffd166;width:64px;height:64px;left:6%;bottom:70px;animation-delay:-4s"></i><i class="orb ring" style="--c:#8ac926;width:100px;height:100px;right:-38px;bottom:-10px;animation-delay:-1s"></i><i class="orb" style="--c:#b388ff;width:50px;height:50px;right:14%;top:80px;animation-delay:-3s"></i></div>
+<div class="max-w-xl md:max-w-3xl mx-auto px-4 relative z-10" style="padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));padding-bottom:max(3rem,env(safe-area-inset-bottom))">
+  <header class="sticky top-0 z-10 bg-ink/90 backdrop-blur pb-3 flex items-center justify-between gap-2" style="padding-top:max(.75rem,env(safe-area-inset-top))">
+    <div class="fd font-extrabold text-lamp">Detektif Cipeuteuy</div>
+    <div id="hud" class="text-sm flex gap-3 items-center" aria-live="off"></div>
+    <div class="flex gap-1">
+      <button id="bs" aria-label="Aktif atau matikan suara" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">🔊</button>
+      <button id="bh" aria-label="Aktif atau matikan getar" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">📳</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PR='pr rounded-2xl px-5 py-3 font-bold text-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white';
+const SE='se rounded-2xl px-5 py-3 font-bold disabled:opacity-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white';
+const C=['#ff6b6b','#4cc9f0','#ffbe0b','#8ac926','#ff9f1c','#b388ff'];
+const orb=(c,e,z=96)=>`<span class="orb3d" style="--c:${c};width:${z}px;height:${z}px;font-size:${z*.5}px"><b aria-hidden="true">${e}</b></span>`;
+const ac0=()=>document.body.style.removeProperty('--ac');
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<36;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${Math.random()*100}vw;background:${C[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.5}s`;document.body.append(d);setTimeout(()=>d.remove(),4500)}}
+let S={name:'',score:0,done:[],stars:[],mute:false,nohap:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ek')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ek',JSON.stringify(S))}catch(e){}};
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+let L=3,cur=0,play=false;
+const V=$('#view');
+
+/* ===== Audio (WebAudio, tanpa file eksternal) & Haptik ===== */
+let AC,MG,mt;
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.6;MG.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.15,t='sine',v=.2,w=0){if(S.mute)return;try{const a=ac(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(MG);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const sfx={
+ tap:()=>tone(520,.06,'triangle',.12),
+ ok:()=>[523,659,784].forEach((f,i)=>tone(f,.2,'triangle',.2,i*.08)),
+ bad:()=>{tone(180,.25,'sawtooth',.14);tone(120,.3,'sawtooth',.14,.1)},
+ win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.35,'triangle',.22,i*.11))
+};
+let iosH;const hap=p=>{if(S.nohap)return;if(navigator.vibrate)return navigator.vibrate(p);try{if(!iosH){iosH=document.createElement('label');iosH.setAttribute('aria-hidden','true');iosH.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';iosH.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(iosH)}let t=0;[].concat(p).forEach((d,i)=>{if(i%2===0)setTimeout(()=>iosH.click(),t);t+=d})}catch(e){}};
+function mus(){clearInterval(mt);const sc=[261.6,293.7,329.6,392,440,523.3];mt=setInterval(()=>tone(sc[Math.random()*6|0]/(Math.random()<.3?2:1),1.8,'sine',.05),1100)}
+document.addEventListener('pointerdown',()=>{try{ac()}catch(e){}},{once:true});
+document.addEventListener('click',e=>{if(e.target.closest('button')){sfx.tap();hap(8)}});
+$('#bs').onclick=()=>{S.mute=!S.mute;$('#bs').textContent=S.mute?'🔇':'🔊';save()};
+$('#bh').onclick=()=>{S.nohap=!S.nohap;$('#bh').textContent=S.nohap?'📴':'📳';save();hap(40)};
+$('#bs').textContent=S.mute?'🔇':'🔊';$('#bh').textContent=S.nohap?'📴':'📳';
+
+/* ===== Kerangka ===== */
+function hud(){$('#hud').innerHTML=`<span>⭐ ${S.score}</span>`+(play?`<span role="img" aria-label="${L} energi tersisa">${[0,1,2].map(i=>`<span style="opacity:${i<L?1:.2}">⚡</span>`).join('')}</span>`:'')}
+function view(h){V.innerHTML=h;hud();window.scrollTo(0,0)}
+function fb(m,ok){$('#fb').innerHTML=`<div class="rounded-xl p-3 mt-3 border ${ok?'bg-moss/20 border-moss':'bg-ember/20 border-ember'}">${ok?'✅':'❌'} ${m}</div>`}
+function more(fn,l='Lanjut'){const b=document.createElement('button');b.className=PR+' mt-3 w-full';b.textContent=l;b.onclick=fn;$('#fb').append(b);b.focus()}
+function hit(e){S.score+=10;sfx.ok();hap([15,40,15]);hud();fb(e,1)}
+function miss(e){L--;sfx.bad();hap([90,50,90]);V.classList.add('shake');setTimeout(()=>V.classList.remove('shake'),400);hud();fb(e,0);if(L<=0){setTimeout(lost,1600);return false}return true}
+
+/* ===== Data materi (dari modul Bab 1) ===== */
+const FO=[
+["Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945.",1,"Tanggalnya tercatat dalam sejarah dan bisa diverifikasi."],
+["Menurut saya, Jakarta terlalu macet.",0,"“Menurut saya” dan “terlalu” menandakan penilaian pribadi."],
+["Air murni mendidih pada 100°C di permukaan laut.",1,"Dapat dibuktikan lewat percobaan."],
+["Film itu membosankan dan tidak layak ditonton.",0,"“Membosankan” dan “tidak layak” adalah penilaian, bukan data."],
+["Pemerintah seharusnya melarang semua media sosial.",0,"Kata “seharusnya” menyatakan harapan atau pendapat."],
+["Sungai Citarum mengalir di Provinsi Jawa Barat.",1,"Fakta geografis yang bisa dicek di peta."],
+["Hoaks pasti berasal dari orang yang jahat.",0,"“Pasti” dan “jahat” adalah generalisasi tanpa data."],
+["Jumlah penduduk Indonesia menurut Sensus 2020 BPS melebihi 270 juta jiwa.",1,"Ada data resmi BPS yang dapat diperiksa."]];
+const T2=`<b class="text-xl">[[HEBOH!!! Air Lemon Sembuhkan SEMUA Penyakit, Dokter Tak Mau Kamu Tahu!|Judul clickbait: huruf kapital, tanda seru, dan klaim berlebihan.]]</b><br>
+Oleh: [[Admin|Penulis tidak jelas dan sulit dilacak.]] | Tanggal: [[tidak dicantumkan|Tanpa tanggal, kita tak tahu apakah informasi masih berlaku.]]<br>
+Alamat: [[beritasehat-ajaib.blogspot.com|Blog gratisan, bukan media dengan redaksi yang jelas.]]<br>
+((Air lemon memang mengandung vitamin C.|Ini klaim wajar dan bisa diverifikasi, bukan tanda bahaya.))<br>
+[[“Menurut sumber terpercaya, 9 dari 10 pasien sembuh.”|Sumber anonim tanpa nama, lembaga, atau data.]]<br>
+((Minum air putih cukup penting bagi tubuh.|Pernyataan umum yang benar, bukan tanda bahaya.))<br>
+[[SHARE ke 10 grup sebelum dihapus!|Desakan agar cepat menyebar adalah taktik hoaks.]]`;
+const T3=`Pemerintah ((menerbitkan aturan baru|Deskripsi netral tanpa penilaian.)) tentang jam sekolah. Aturan yang [[menyengsarakan|Kata bermuatan emosi, bukan fakta.]] itu [[dipaksakan|Mengandung penilaian tanpa bukti.]] oleh pejabat [[arogan|Label negatif tanpa bukti.]], kata pengamat yang [[jelas-jelas pro-oposisi|Menyerang si pembicara, bukan isi argumennya.]]. Kebijakan berlaku mulai ((Senin depan|Fakta waktu yang bisa diverifikasi.)).`;
+const ST4=[["Verifikasi sumber: siapa penulis dan penerbitnya?","Pastikan dulu siapa yang menyampaikan informasi."],["Bandingkan dengan sumber lain yang kredibel","Setelah sumber jelas, cari pembanding."],["Cari tahu motif penyebaran informasi","Tanyakan: siapa yang diuntungkan jika kita percaya?"],["Pisahkan fakta dari opini","Langkah penutup sebelum menyimpulkan."]];
+const Q=[
+["Pesan berantai masuk di grup keluarga: “URGENT! Vaksin X berbahaya, sebarkan sekarang!” Apa langkah pertamamu?",["Langsung teruskan agar keluarga waspada","Berhenti sejenak dan cek siapa pengirim aslinya","Balas “ngeri banget” lalu tunggu kabar lain"],1,"Jeda dulu. Pesan yang memancing panik dan meminta disebar patut dicurigai."],
+["Kamu ingin memeriksa klaim itu. Langkah yang paling tepat?",["Tanya teman lewat chat","Percaya saja karena sudah dibagikan banyak orang","Cari di situs cek fakta (TurnBackHoax, Mafindo) dan media kredibel"],2,"Banyaknya pembagi bukan bukti kebenaran. Situs cek fakta dan media kredibel bisa diverifikasi."],
+["Hasil cek fakta: pesan itu hoaks. Sikap warga digital yang bertanggung jawab?",["Hapus diam-diam saja","Balas dengan santun, sertakan tautan klarifikasi, jangan sebarkan ulang","Memaki pengirim agar kapok"],1,"Meluruskan dengan santun menjaga keluarga tetap tenang. Menyebarkan kabar bohong yang merugikan juga bisa berurusan dengan UU ITE."]];
+const ST=[
+{ic:'🏪',t:'Warung Bu Ocih',story:'Di warung Bu Ocih, warga saling melempar kalimat soal kabar terbaru. {n} mencatat setiap ucapan: mana fakta, mana opini?',goal:'Tentukan tiap kalimat: Fakta atau Opini.',g:()=>gFO(),note:'Fakta dapat dibuktikan kebenarannya. Opini memuat penilaian pribadi, sering ditandai kata seperti “menurut saya”, “seharusnya”, dan “terlalu”.'},
+{ic:'🏛️',t:'Balai Desa',story:'Sebuah artikel kesehatan ditempel di papan Balai Desa dan menyebar di grup warga. Ada yang janggal. Selidiki, {n}!',goal:'Ketuk 5 tanda bahaya. Jangan menuduh bagian yang wajar.',g:()=>gHunt(T2),note:'Sumber kredibel punya penulis dan tanggal jelas, alamat situs terpercaya, rujukan yang bisa dicek, dan tidak mendesak kita menyebarkannya.'},
+{ic:'🔦',t:'Pos Ronda',story:'Di pos ronda, Pak RT membacakan berita soal aturan jam sekolah. Kata-katanya terasa menggiring pendengar. Endus biasnya, {n}.',goal:'Ketuk 4 kata atau frasa yang bias. Jangan sentuh bagian netral.',g:()=>gHunt(T3),note:'Bias tampak dari pilihan kata yang menghakimi dan serangan pada pembicara. Berita faktual memakai bahasa deskriptif.'},
+{ic:'🌉',t:'Jembatan Cipeuteuy',story:'Jembatan kayu penghubung desa hanya aman dilewati bila langkah penyelidikanmu berurutan. Ingat prosedur detektif kabar.',goal:'Susun empat langkah dari yang pertama.',g:()=>gSeq(),note:'Urutannya: verifikasi sumber, bandingkan dengan sumber lain, cari tahu motif penyebaran, lalu pisahkan fakta dari opini.'},
+{ic:'📺',t:'Siaran Viral',story:'Video berita buatan AI viral di ponsel warga Cipeuteuy. {n} memeriksa siaran itu sebelum desa terprovokasi: simak, tangkap informasinya, lalu nilai.',goal:'Tonton siaran, jawab pertanyaan tentang sumber dan bukti, lalu tentukan: kredibel atau meragukan?',g:()=>gNews(),note:'Saat menonton video berita, catat siapa sumbernya, apa buktinya, dan apakah ada desakan menyebar. Video yang tampak meyakinkan belum tentu benar, apalagi di era konten buatan AI.'},
+{ic:'🌠',t:'Bukit Verifikasi',story:'Malam itu, pesan berantai masuk ke grup keluarga {n}. Seluruh Desa Cipeuteuy menunggu keputusanmu. Ini kasus terakhir!',goal:'Ambil keputusan tepat di setiap pesan. Pilihan salah tetap bisa dicoba lagi, tapi menguras energi.',g:()=>gQ(),note:'Berhenti sejenak, cek di situs cek fakta, lalu bagikan klarifikasi dengan santun. Warga digital bertanggung jawab atas apa yang ia sebarkan.'}];
+
+/* ===== Layar ===== */
+function home(){play=false;ac0();view(`<section class="pt-6">${orb('#ff8fab','🕵️',120)}<h1 class="toon text-5xl mt-4">Detektif Cipeuteuy</h1>
+<p class="mt-3 text-lg">Kabar simpang siur membuat Desa Cipeuteuy geger. Kamu siswa SMA yang diam-diam menjadi detektif kabar: pecahkan enam kasus dan temukan kebenaran di Bukit Verifikasi.</p>
+<label for="nm" class="block mt-6 font-bold">Siapa nama detektifmu?</label>
+<input id="nm" value="${S.name}" maxlength="20" placeholder="Contoh: Rani" class="w-full rounded-xl bg-deep border border-white/20 p-3 mt-1 text-mist">
+<button id="st" class="${PR} w-full mt-4">${S.done.length?'Lanjutkan petualangan':'Mulai petualangan'}</button>
+${S.done.length?`<button id="nw" class="${SE} w-full mt-2">Mulai dari awal</button>`:''}
+<p class="text-sm opacity-70 mt-4">Nyalakan suara dan getar untuk pengalaman terbaik. Getar berjalan di Android dan iPhone iOS 18 ke atas. Mode senyap iPhone dapat meredam suara.</p></section>`);
+$('#st').onclick=()=>go0(0);
+if($('#nw'))$('#nw').onclick=()=>go0(1)}
+
+function map(){play=false;ac0();const P=[[22,92],[74,76],[26,60],[72,44],[28,28],[62,10]],u=S.done.length;
+view(`<h2 class="text-2xl font-extrabold mt-3">Peta Desa Cipeuteuy</h2><p>Halo, ${dn()}. Ikuti jejak kasus di Desa Cipeuteuy, dari warung sampai bukit.</p>
+<div class="relative h-[580px] md:h-[640px] my-4"><svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${[...P].map(p=>p.join(',')).join(' ')}" fill="none" stroke="#05021a" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".5"/></svg>
+${ST.map((s,i)=>`<button data-i="${i}" ${i>u?'disabled':''} aria-label="${s.t}${i>u?' (terkunci)':''}" style="left:${P[i][0]}%;top:${P[i][1]}%;transform:translate(-50%,-50%)" class="absolute w-32 text-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp rounded-2xl ${i>u?'opacity-40':''}"><span class="inline-block ${i===u?'animate-bounce':''}">${orb(i>u?'#b9b4c7':C[i],i>u?'🔒':s.ic,68)}</span><span class="block text-xs sm:text-sm font-bold mt-2 mx-auto w-fit rounded-full bg-[#2a1b6b] border-2 border-[#7d6bff] px-2">${s.t}</span><span class="block text-xs">${S.stars[i]?'⭐'.repeat(S.stars[i]):''}</span></button>`).join('')}</div>`);
+V.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>intro(+b.dataset.i))}
+
+function intro(i){cur=i;play=false;document.body.style.setProperty('--ac',C[i]);const s=ST[i];view(`<div class="pt-4">${orb(C[i],s.ic,96)}<h2 class="toon text-4xl mt-3">${s.t}</h2><p class="mt-3 text-lg italic">${s.story.replace(/\{n\}/g,dn())}</p><p class="mt-4 rounded-xl bg-deep p-3 border-l-4 border-lamp"><b>Misi:</b> ${s.goal}</p><button id="go" class="${PR} w-full mt-5">Masuk pos</button><button id="bk" class="${SE} w-full mt-2">Kembali ke peta</button></div>`);
+$('#go').onclick=()=>{L=3;play=true;hud();s.g()};$('#bk').onclick=map}
+
+function lost(){play=false;view(`<div class="text-center pt-8">${orb('#9aa5b1','🌫️',96)}<h2 class="toon text-3xl mt-3">Energi habis, penyelidikanmu buntu</h2><p class="mt-2">Detektif hebat selalu mencoba lagi. Baca petunjuk di tiap pos dengan teliti.</p></div><div class="grid gap-2 mt-5"><button id="r" class="${PR}">Coba lagi</button><button id="m" class="${SE}">Kembali ke peta</button></div>`);$('#r').onclick=()=>intro(cur);$('#m').onclick=map}
+
+function fin(){const i=cur,s=L;if(!S.done.includes(i)){S.done.push(i);S.score+=s*20}S.stars[i]=Math.max(S.stars[i]||0,s);save();sfx.win();confetti();hap([30,40,30,40,150]);play=false;
+view(`<div class="text-center pt-6"><div class="text-6xl drop-shadow-[0_4px_0_#05021a55]" role="img" aria-label="${s} bintang">${'⭐'.repeat(s)}</div><h2 class="toon text-3xl mt-3">${ST[i].t} terpecahkan</h2></div>
+<div class="rounded-2xl bg-deep p-4 my-4 border-l-4 border-lamp"><b>📓 Catatan Lapangan</b><p class="mt-1">${ST[i].note}</p></div>
+<button id="go" class="${PR} w-full">${i<ST.length-1?'Kembali ke peta':'Lihat hasil ekspedisi'}</button>`);$('#go').onclick=i<ST.length-1?map:end}
+
+function end(){const t=S.stars.reduce((a,b)=>a+(b||0),0),r=t>=16?'Detektif Legendaris':t>=11?'Detektif Handal':'Detektif Magang';play=false;sfx.win();confetti();
+view(`<div class="rounded-3xl border-2 border-lamp p-6 text-center bg-deep mt-4">${orb('#9b5de5','🌠',110)}<h2 class="toon text-4xl mt-3">${r}</h2><p class="mt-2">${dn()} memecahkan semua kasus dan menjaga Desa Cipeuteuy dari hoaks.</p><p class="mt-1 font-bold">⭐ ${t} dari 18 bintang, skor ${S.score}</p></div>
+<label for="rf" class="block mt-5 font-bold">Refleksi: satu hal baru yang kupelajari tentang informasi</label>
+<textarea id="rf" rows="3" class="w-full rounded-xl bg-[#1c1250] border-[3px] border-[#7d6bff] p-3 mt-1 text-mist"></textarea>
+<div class="grid gap-2 mt-3"><button id="mp" class="${PR}">Kembali ke peta</button><button id="hm" class="${SE}">Layar awal</button></div>`);$('#mp').onclick=map;$('#hm').onclick=home}
+
+/* ===== Mekanik permainan ===== */
+function gFO(){const q=shuf(FO).slice(0,6);let i=0;(function n(){if(i===q.length)return fin();const c=q[i];
+view(`<p class="opacity-70 mt-3">Kartu ${i+1} dari ${q.length}</p><div class="my-4 rounded-3xl bg-deep p-6 text-xl font-semibold border border-white/10">“${c[0]}”</div>
+<div class="grid grid-cols-2 gap-3">${['Fakta','Opini'].map((x,k)=>`<button data-k="${1-k}" class="${SE} a">${x}</button>`).join('')}</div><div id="fb" role="status"></div>`);
+V.querySelectorAll('.a').forEach(b=>b.onclick=()=>{V.querySelectorAll('.a').forEach(x=>x.disabled=true);i++;const ok=+b.dataset.k===c[1];const go=ok?(hit(c[2]),true):miss(c[2]);if(go)more(n)})})()}
+
+function gHunt(txt){let n=0,f=0;const tb=(a,e,k)=>`<button class="t underline decoration-dotted decoration-lamp underline-offset-4 rounded px-1 py-1 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lamp" data-k="${k}" data-e="${e}">${a}</button>`;
+const h=txt.replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,a,e)=>(n++,tb(a,e,1))).replace(/\(\((.+?)\|(.+?)\)\)/g,(m,a,e)=>tb(a,e,0));
+view(`<div class="rounded-3xl bg-deep p-5 leading-9 text-lg border border-white/10 mt-3">${h}</div><p class="mt-3 text-sm opacity-80" id="c">Ditemukan 0 dari ${n}</p><div id="fb" role="status"></div>`);
+V.querySelectorAll('.t').forEach(b=>b.onclick=()=>{if(b.dataset.d||L<=0)return;b.dataset.d=1;
+if(b.dataset.k==='1'){b.classList.add('found');f++;hit(b.dataset.e);$('#c').textContent=`Ditemukan ${f} dari ${n}`;if(f===n)more(fin)}else{b.classList.add('bad');miss(b.dataset.e)}})}
+
+function gSeq(){let k=0;view(`<p class="mt-3">Susun langkah mengkritisi informasi dari yang pertama. Ketuk satu per satu.</p><ol id="o" class="my-3 space-y-2"></ol>
+<div class="grid gap-2">${shuf(ST4.map((s,i)=>[s[0],i])).map(([s,i])=>`<button data-i="${i}" class="${SE} text-left q">${s}</button>`).join('')}</div><div id="fb" role="status"></div>`);
+V.querySelectorAll('.q').forEach(b=>b.onclick=()=>{if(L<=0)return;if(+b.dataset.i===k){b.disabled=true;b.classList.add('found');$('#o').insertAdjacentHTML('beforeend',`<li class="rounded-xl bg-moss/20 p-3">${k+1}. ${b.textContent}</li>`);k++;hit('Tepat! Lanjutkan ke langkah berikutnya.');if(k===4)more(fin)}else miss('Belum waktunya. Petunjuk: '+ST4[k][1])})}
+
+function gQ(Qs=Q,end=fin,lb='Pesan berantai',ref=''){let i=0;(function n(){if(i===Qs.length)return end();const q=Qs[i];
+view(`<p class="opacity-70 mt-3">${lb} ${i+1} dari ${Qs.length}</p>${ref}<p class="my-3 text-lg font-semibold">${q[0]}</p><div class="grid gap-2">${q[1].map((o,k)=>`<button data-k="${k}" class="${SE} text-left a">${o}</button>`).join('')}</div><div id="fb" role="status"></div>`);
+V.querySelectorAll('.a').forEach(b=>b.onclick=()=>{if(L<=0)return;if(+b.dataset.k===q[2]){V.querySelectorAll('.a').forEach(x=>x.disabled=true);b.classList.add('found');i++;hit(q[3]);more(n)}else{b.disabled=true;b.classList.add('bad');miss('Kurang tepat. Pikirkan lagi, kamu masih bisa mencoba pilihan lain.')}})})()}
+
+/* ===== Pos Stasiun Berita: video berita buatan AI =====
+   Bawaan: siaran AI simulasi (animasi + suara + teks). Untuk memakai video AI sungguhan,
+   hapus tanda komentar pada src di bawah dan isi dengan berkas/URL video (mp4). */
+const NW=[
+{ch:'InfoKilat24 TV',h:'BREAKING!!! Susu Cokelat Bikin Pintar Seketika',c:'#ff5d6c',/*src:'video-ai-1.mp4',*/
+l:["Halo pemirsa! Berita heboh hari ini: katanya, minum susu cokelat tiap pagi bisa menaikkan nilai ujian sepuluh poin dalam semalam!","Menurut narasumber yang identitasnya dirahasiakan, penelitian ini dilakukan oleh sebuah universitas di luar negeri. Namanya tidak disebutkan.","Seribu orang sudah membuktikannya sendiri! Bagikan video ini ke lima grup sebelum dihapus, dan ajak semua temanmu!"],
+q:[["Siapa sumber klaim dalam siaran ini?",["Peneliti dengan nama dan lembaga yang jelas","Narasumber anonim dan universitas tanpa nama","Dokumen resmi pemerintah"],1,"Sumber yang disamarkan tanpa nama dan lembaga tidak bisa diperiksa."],
+["Bukti apa yang ditunjukkan?",["Data uji dan tautan jurnal","Hanya testimoni “seribu orang” tanpa data","Wawancara dengan ahli bernama"],1,"Testimoni massal tanpa data bukan bukti yang kuat."],
+["Penilaian akhirmu terhadap siaran ini?",["Kredibel, boleh dibagikan","Meragukan: cek dulu ke situs cek fakta","Kredibel karena videonya tampak profesional"],1,"Video buatan AI bisa tampak meyakinkan. Tanda bahayanya: judul bombastis, sumber anonim, tanpa bukti, dan desakan agar menyebarkan."]]},
+{ch:'Warta Antariksa Nasional',h:'Satelit Pendidikan Siap Meluncur Bulan Depan',c:'#2ec27e',
+l:["Selamat malam, saya Rani Ayuningtyas dari Warta Antariksa Nasional. Hari ini Badan Riset Antariksa merilis laporan resmi tentang peluncuran satelit pendidikan.","Menurut Doktor Bima Prakoso, kepala peneliti, satelit akan menjangkau seribu dua ratus sekolah terpencil. Data lengkapnya tersedia di situs resmi badan riset.","Peluncuran dijadwalkan bulan depan. Jadwal bisa berubah, dan kami akan memperbarui laporan ini. Sumber kami: laporan resmi dan wawancara langsung."],
+q:[["Siapa sumber informasi dalam siaran ini?",["Narasumber anonim","Peneliti bernama dengan jabatan jelas dan laporan resmi","Komentar warganet"],1,"Nama, jabatan, dan lembaga yang jelas membuat informasi bisa ditelusuri."],
+["Adakah desakan agar pemirsa segera menyebarkan berita ini?",["Ya, diminta segera membagikan","Tidak ada; justru disebut jadwal bisa berubah dan akan diperbarui","Ya, diminta mengirim ke lima grup"],1,"Berita kredibel tidak memaksa kita menyebar, dan jujur soal ketidakpastian."],
+["Penilaian akhirmu terhadap siaran ini?",["Hoaks karena memakai kata “satelit”","Cukup kredibel, tetap cek situs resmi sebelum membagikan","Tidak perlu dicek karena stasiunnya terkenal"],1,"Ciri kredibel: sumber jelas, bukti dapat dicek, bahasa netral. Tetap verifikasi, karena video AI bisa meniru gaya berita sungguhan. (Seluruh tokoh dan lembaga bersifat fiktif.)"]]}];
+let tok={};
+function say(ls,done){const me=tok={},sub=$('#sub'),an=$('#an');let i=0;(function nx(){if(me!==tok)return;if(i>=ls.length){an.classList.remove('talk');return done()}
+const t=ls[i++],t0=Date.now();sub.textContent=t;an.classList.add('talk');let f=0;
+const go=()=>{if(f++||me!==tok)return;an.classList.remove('talk');setTimeout(nx,Math.max(500,t.length*55-(Date.now()-t0)))};
+if(!S.mute&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,t.length*90+4000)}else setTimeout(go,t.length*55)})()}
+function gNews(){const vs=shuf(NW);let r=0;(function n(){if(r===vs.length)return fin();const v=vs[r++];
+view(`<p class="opacity-80 mt-3">Siaran ${r} dari ${vs.length} (video fiktif untuk latihan). Simak sumber, bukti, dan ajakannya.</p>
+<div class="relative mt-3 overflow-hidden rounded-3xl border-[3px] border-[#7d6bff]" style="aspect-ratio:16/10;background:radial-gradient(circle at 70% 20%,${v.c}88,#140a3a 70%)">${v.src?`<video id="vd" src="${v.src}" class="w-full h-full object-cover" playsinline></video>`:`<span class="absolute inset-0 flex items-center justify-center pb-10"><span id="an" class="inline-block">${orb(v.c,'🧑‍💼',100)}</span></span><span class="absolute top-2 left-2 rounded bg-ember px-2 text-xs font-bold text-white">● SIARAN AI (simulasi)</span><div class="absolute inset-x-0 bottom-9 bg-[#05021a]/85 px-3 py-1 text-sm"><b>${v.ch}</b><br>${v.h}</div><div id="sub" class="absolute inset-x-0 bottom-0 min-h-[2.2rem] bg-black/75 px-2 py-1 text-center text-sm"></div>`}</div>
+<div class="grid grid-cols-2 gap-3 mt-4"><button id="pl" class="${PR}">▶ Putar siaran</button><button id="sk" class="${SE}">Lewati ke soal</button></div>`);
+const ref=`<details class="se rounded-2xl p-3 my-3"><summary class="cursor-pointer font-bold">📜 Lihat teks siaran: ${v.ch}</summary><p class="mt-2">${v.l.join(' ')}</p></details>`;
+const ask=()=>{tok={};window.speechSynthesis&&speechSynthesis.cancel();gQ(v.q,n,'Pertanyaan',ref)};
+$('#sk').onclick=ask;
+$('#pl').onclick=()=>{$('#pl').disabled=true;if(v.src){const d=$('#vd');d.onended=ask;d.play()}else say(v.l,ask)}})()}
+
+const dn=()=>'Detektif '+(S.name||'Muda');
+function go0(fresh){const v=$('#nm').value.replace(/[<>&"'`]/g,'').trim();if(!v){$('#nm').focus();hap([60,40,60]);sfx.bad();return}S.name=v;if(fresh){S.done=[];S.stars=[];S.score=0}save();ac();mus();(fresh||!S.done.length)?prolog():map()}
+function prolog(){const P=[['🏡','Selamat datang di Desa Cipeuteuy, desa kecil di kaki bukit yang tenang. Sampai suatu malam, grup WhatsApp warga ramai oleh kabar yang saling bertentangan.'],['🕵️','Pada siang hari, ${n} adalah siswa SMA Negeri Cipeuteuy. Pada malam hari, ia menjadi detektif kabar yang membantu warga memilah mana informasi yang benar.'],['🌃','Malam ini ada enam kasus menunggu. Bawa buku catatanmu, jaga energimu, dan jangan percaya begitu saja. Selidiki dulu!']];let i=0;(function n(){const [e,t]=P[i];
+view(`<div class="text-center pt-6">${orb('#ff8fab',e,110)}<p class="mt-5 text-xl leading-relaxed">${t.replace('${n}',dn())}</p><button id="nx" class="${PR} w-full mt-6">${i<2?'Lanjut':'Mulai menyelidiki'}</button></div>`);
+$('#nx').onclick=()=>{if(++i<P.length)n();else map()}})()}
+
+home();
+</script>
+</body>
+</html>

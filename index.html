@@ -27,6 +27,13 @@ header .bg-deep{box-shadow:0 3px 0 #05021a}
 .orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;border:3px solid #05021a;background:var(--c);background:radial-gradient(circle at 30% 24%,#fffa 0 13%,transparent 14%),radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 72%,#000));box-shadow:0 8px 0 #05021a,inset -8px -10px 0 #0002;animation:bob 7s ease-in-out infinite}
 .ring::after{content:"";position:absolute;left:-28%;right:-28%;top:38%;height:24%;border:5px solid #ffd166;border-radius:50%;box-shadow:0 0 0 3px #05021a;transform:rotate(-20deg)}
 input,textarea{font-size:16px}
+[data-d]{cursor:grab;-webkit-user-select:none;user-select:none;touch-action:none;position:relative}
+.zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:110px;padding:1rem;border:3px dashed #7d6bff;border-radius:1.5rem;background:#ffffff12;font-weight:700;font-size:1.15rem;text-align:center;transition:background .15s,transform .15s}
+.zone>[data-d],.zone>.se{width:100%}
+.slot{flex-direction:row;min-height:64px;justify-content:flex-start;padding:.5rem 1rem}
+.slot>[data-d]{flex:1}
+.hot{background:#ffd16655!important;border-color:#ffd166!important;transform:scale(1.03)}
+.sel{outline:4px solid #ffd166;outline-offset:2px}
 .talk{animation:tk .35s ease-in-out infinite}@keyframes tk{50%{transform:scale(1.08) rotate(-4deg)}}
 @keyframes bob{50%{transform:translateY(-14px)}}
 .cf{position:fixed;top:-20px;width:10px;height:14px;border:2px solid #05021a;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
@@ -40,15 +47,18 @@ button:disabled{cursor:default}
 </head>
 <body class="text-mist min-h-screen">
 <div aria-hidden="true"><i class="orb ring" style="--c:#ff8fab;width:120px;height:120px;left:-44px;top:150px"></i><i class="orb" style="--c:#4cc9f0;width:80px;height:80px;right:-26px;top:300px;animation-delay:-2s"></i><i class="orb" style="--c:#ffd166;width:64px;height:64px;left:6%;bottom:70px;animation-delay:-4s"></i><i class="orb ring" style="--c:#8ac926;width:100px;height:100px;right:-38px;bottom:-10px;animation-delay:-1s"></i><i class="orb" style="--c:#b388ff;width:50px;height:50px;right:14%;top:80px;animation-delay:-3s"></i></div>
-<div class="max-w-xl md:max-w-3xl mx-auto px-4 relative z-10" style="padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));padding-bottom:max(3rem,env(safe-area-inset-bottom))">
-  <header class="sticky top-0 z-10 bg-ink/90 backdrop-blur pb-3 flex items-center justify-between gap-2" style="padding-top:max(.75rem,env(safe-area-inset-top))">
-    <div class="fd font-extrabold text-lamp">Detektif Cipeuteuy</div>
-    <div id="hud" class="text-sm flex gap-3 items-center" aria-live="off"></div>
-    <div class="flex gap-1">
+<header class="sticky top-0 z-20 w-full bg-ink/95 backdrop-blur border-b-[3px] border-[#7d6bff] shadow-[0_4px_0_#05021a]" style="padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)">
+  <div class="mx-auto flex max-w-xl md:max-w-3xl items-center justify-between gap-2 px-4 py-2">
+    <div class="flex min-w-0 items-center gap-2"><span class="text-2xl sm:text-3xl" aria-hidden="true">🕵️</span><div class="fd font-extrabold text-lamp leading-tight text-sm sm:text-xl">Detektif<br class="sm:hidden"> Cipeuteuy</div></div>
+    <div id="hud" class="flex items-center gap-2 sm:gap-3 rounded-full border border-[#7d6bff]/60 bg-black/30 px-3 py-1 text-xs sm:text-base font-bold" aria-live="off"></div>
+    <div class="flex gap-1.5">
       <button id="bs" aria-label="Aktif atau matikan suara" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">🔊</button>
       <button id="bh" aria-label="Aktif atau matikan getar" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">📳</button>
     </div>
-  </header>
+  </div>
+</header>
+<div class="max-w-xl md:max-w-3xl mx-auto px-4 relative z-10" style="padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right));padding-bottom:max(3rem,env(safe-area-inset-bottom))">
+  
   <main id="view"></main>
 </div>
 
@@ -117,11 +127,11 @@ const Q=[
 ["Kamu ingin memeriksa klaim itu. Langkah yang paling tepat?",["Tanya teman lewat chat","Percaya saja karena sudah dibagikan banyak orang","Cari di situs cek fakta (TurnBackHoax, Mafindo) dan media kredibel"],2,"Banyaknya pembagi bukan bukti kebenaran. Situs cek fakta dan media kredibel bisa diverifikasi."],
 ["Hasil cek fakta: pesan itu hoaks. Sikap warga digital yang bertanggung jawab?",["Hapus diam-diam saja","Balas dengan santun, sertakan tautan klarifikasi, jangan sebarkan ulang","Memaki pengirim agar kapok"],1,"Meluruskan dengan santun menjaga keluarga tetap tenang. Menyebarkan kabar bohong yang merugikan juga bisa berurusan dengan UU ITE."]];
 const ST=[
-{ic:'🏪',t:'Warung Bu Ocih',story:'Di warung Bu Ocih, warga saling melempar kalimat soal kabar terbaru. {n} mencatat setiap ucapan: mana fakta, mana opini?',goal:'Tentukan tiap kalimat: Fakta atau Opini.',g:()=>gFO(),note:'Fakta dapat dibuktikan kebenarannya. Opini memuat penilaian pribadi, sering ditandai kata seperti “menurut saya”, “seharusnya”, dan “terlalu”.'},
+{ic:'🏪',t:'Warung Bu Ocih',story:'Di warung Bu Ocih, warga saling melempar kalimat soal kabar terbaru. {n} mencatat setiap ucapan: mana fakta, mana opini?',goal:'Seret tiap kalimat ke wadah Fakta atau Opini.',g:()=>gFO(),note:'Fakta dapat dibuktikan kebenarannya. Opini memuat penilaian pribadi, sering ditandai kata seperti “menurut saya”, “seharusnya”, dan “terlalu”.'},
 {ic:'🏛️',t:'Balai Desa',story:'Sebuah artikel kesehatan ditempel di papan Balai Desa dan menyebar di grup warga. Ada yang janggal. Selidiki, {n}!',goal:'Ketuk 5 tanda bahaya. Jangan menuduh bagian yang wajar.',g:()=>gHunt(T2),note:'Sumber kredibel punya penulis dan tanggal jelas, alamat situs terpercaya, rujukan yang bisa dicek, dan tidak mendesak kita menyebarkannya.'},
 {ic:'🔦',t:'Pos Ronda',story:'Di pos ronda, Pak RT membacakan berita soal aturan jam sekolah. Kata-katanya terasa menggiring pendengar. Endus biasnya, {n}.',goal:'Ketuk 4 kata atau frasa yang bias. Jangan sentuh bagian netral.',g:()=>gHunt(T3),note:'Bias tampak dari pilihan kata yang menghakimi dan serangan pada pembicara. Berita faktual memakai bahasa deskriptif.'},
-{ic:'🌉',t:'Jembatan Cipeuteuy',story:'Jembatan kayu penghubung desa hanya aman dilewati bila langkah penyelidikanmu berurutan. Ingat prosedur detektif kabar.',goal:'Susun empat langkah dari yang pertama.',g:()=>gSeq(),note:'Urutannya: verifikasi sumber, bandingkan dengan sumber lain, cari tahu motif penyebaran, lalu pisahkan fakta dari opini.'},
-{ic:'📺',t:'Siaran Viral',story:'Video berita buatan AI viral di ponsel warga Cipeuteuy. {n} memeriksa siaran itu sebelum desa terprovokasi: simak, tangkap informasinya, lalu nilai.',goal:'Tonton siaran, jawab pertanyaan tentang sumber dan bukti, lalu tentukan: kredibel atau meragukan?',g:()=>gNews(),note:'Saat menonton video berita, catat siapa sumbernya, apa buktinya, dan apakah ada desakan menyebar. Video yang tampak meyakinkan belum tentu benar, apalagi di era konten buatan AI.'},
+{ic:'🌉',t:'Jembatan Cipeuteuy',story:'Jembatan kayu penghubung desa hanya aman dilewati bila langkah penyelidikanmu berurutan. Ingat prosedur detektif kabar.',goal:'Seret empat langkah ke urutan yang benar.',g:()=>gSeq(),note:'Urutannya: verifikasi sumber, bandingkan dengan sumber lain, cari tahu motif penyebaran, lalu pisahkan fakta dari opini.'},
+{ic:'📺',t:'Siaran Viral',story:'Video berita buatan AI viral di ponsel warga Cipeuteuy. {n} memeriksa siaran itu sebelum desa terprovokasi: simak, tangkap informasinya, lalu nilai.',goal:'Seret kartu tanda kredibel dan tanda bahaya, lalu tonton siaran, jawab pertanyaan tentang sumber dan bukti, lalu tentukan: kredibel atau meragukan?',g:()=>gNews(),note:'Saat menonton video berita, catat siapa sumbernya, apa buktinya, dan apakah ada desakan menyebar. Video yang tampak meyakinkan belum tentu benar, apalagi di era konten buatan AI.'},
 {ic:'🌠',t:'Bukit Verifikasi',story:'Malam itu, pesan berantai masuk ke grup keluarga {n}. Seluruh Desa Cipeuteuy menunggu keputusanmu. Ini kasus terakhir!',goal:'Ambil keputusan tepat di setiap pesan. Pilihan salah tetap bisa dicoba lagi, tapi menguras energi.',g:()=>gQ(),note:'Berhenti sejenak, cek di situs cek fakta, lalu bagikan klarifikasi dengan santun. Warga digital bertanggung jawab atas apa yang ia sebarkan.'}];
 
 /* ===== Layar ===== */
@@ -158,10 +168,27 @@ view(`<div class="rounded-3xl border-2 border-lamp p-6 text-center bg-deep mt-4"
 <div class="grid gap-2 mt-3"><button id="mp" class="${PR}">Kembali ke peta</button><button id="hm" class="${SE}">Layar awal</button></div>`);$('#mp').onclick=map;$('#hm').onclick=home}
 
 /* ===== Mekanik permainan ===== */
+/* ===== Mesin seret-dan-letakkan (mouse, sentuhan, dan keyboard/ketuk) ===== */
+function dnd(root,drop){let sel=null;
+const zoneAt=ev=>{for(const x of document.elementsFromPoint(ev.clientX,ev.clientY)){const z=x.closest&&x.closest('[data-z]');if(z&&!z.dataset.full)return z}return null};
+const pick=el=>{if(!el.hasAttribute('data-d'))return;if(sel)sel.classList.remove('sel');sel=sel===el?null:el;if(sel)sel.classList.add('sel')};
+const fin=(el,z)=>{if(sel){sel.classList.remove('sel');sel=null}drop(el,z)};
+root.querySelectorAll('[data-d]').forEach(el=>{
+el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el)}};
+el.onpointerdown=e=>{if(!el.hasAttribute('data-d'))return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let hot=null,mv=false;try{el.setPointerCapture(e.pointerId)}catch(x){}el.style.zIndex=40;hap(6);
+el.onpointermove=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;el.style.transition='none';el.style.transform=`translate(${dx}px,${dy}px) scale(1.06) rotate(3deg)`;const z=zoneAt(ev);if(z!==hot){hot&&hot.classList.remove('hot');hot=z;if(z){z.classList.add('hot');sfx.tap();hap(5)}}};
+el.onpointerup=el.onpointercancel=ev=>{el.onpointermove=el.onpointerup=el.onpointercancel=null;hot&&hot.classList.remove('hot');el.style.transition='transform .2s';el.style.transform='';el.style.zIndex='';if(!mv){pick(el);return}const z=ev.type==='pointerup'?zoneAt(ev):null;if(z)fin(el,z)}}});
+root.querySelectorAll('[data-z]').forEach(z=>{z.onclick=()=>{if(sel&&!z.dataset.full)fin(sel,z)};z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();z.click()}}})}
+
+const CL=[["Narasumber tanpa nama",0],["Desakan “bagikan sebelum dihapus”",0],["Judul bombastis penuh tanda seru",0],["Peneliti bernama dengan jabatan jelas",1],["Mengakui jadwal bisa berubah dan akan diperbarui",1],["Data lengkap tersedia di situs resmi",1]];
+function sortBukti(next){const it=shuf(CL);let ok=0;
+view(`<p class="mt-3">Latihan kilat sebelum menonton siaran. Seret tiap kartu ke wadah yang tepat (atau ketuk kartu, lalu ketuk wadah).</p><div class="grid gap-2 my-3">${it.map(c=>`<button data-d data-k="${c[1]}" class="se rounded-2xl px-4 py-3 text-left">${c[0]}</button>`).join('')}</div><div class="grid grid-cols-2 gap-3"><div data-z="0" tabindex="0" role="button" class="zone">🚩 Tanda bahaya</div><div data-z="1" tabindex="0" role="button" class="zone">✅ Tanda kredibel</div></div><div id="fb" role="status"></div>`);
+dnd(V,(el,z)=>{if(el.dataset.k===z.dataset.z){el.removeAttribute('data-d');el.onpointerdown=null;el.classList.add('found');z.append(el);ok++;hit('Tepat!');if(ok===it.length)more(next)}else miss('Belum tepat. Apakah ciri ini jelas sumbernya dan bisa diperiksa?')})}
+
 function gFO(){const q=shuf(FO).slice(0,6);let i=0;(function n(){if(i===q.length)return fin();const c=q[i];
-view(`<p class="opacity-70 mt-3">Kartu ${i+1} dari ${q.length}</p><div class="my-4 rounded-3xl bg-deep p-6 text-xl font-semibold border border-white/10">“${c[0]}”</div>
-<div class="grid grid-cols-2 gap-3">${['Fakta','Opini'].map((x,k)=>`<button data-k="${1-k}" class="${SE} a">${x}</button>`).join('')}</div><div id="fb" role="status"></div>`);
-V.querySelectorAll('.a').forEach(b=>b.onclick=()=>{V.querySelectorAll('.a').forEach(x=>x.disabled=true);i++;const ok=+b.dataset.k===c[1];const go=ok?(hit(c[2]),true):miss(c[2]);if(go)more(n)})})()}
+view(`<p class="opacity-70 mt-3">Kartu ${i+1} dari ${q.length}. Seret kartu ke wadah yang tepat (atau ketuk kartu, lalu ketuk wadah).</p><button data-d class="block w-full rounded-3xl bg-deep p-6 my-4 text-left text-xl font-semibold">“${c[0]}”</button>
+<div class="grid grid-cols-2 gap-3">${['🔍 Fakta','💭 Opini'].map((x,k)=>`<div data-z="${1-k}" tabindex="0" role="button" class="zone">${x}</div>`).join('')}</div><div id="fb" role="status"></div>`);
+dnd(V,(el,z)=>{const ok=+z.dataset.z===c[1];el.removeAttribute('data-d');el.onpointerdown=null;V.querySelectorAll('.zone').forEach(x=>x.dataset.full=1);i++;if(ok)el.classList.add('found');else el.style.borderColor='#ff5d6c';const go=ok?(hit(c[2]),true):miss(c[2]);if(go)more(n)})})()}
 
 function gHunt(txt){let n=0,f=0;const tb=(a,e,k)=>`<button class="t underline decoration-dotted decoration-lamp underline-offset-4 rounded px-1 py-1 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lamp" data-k="${k}" data-e="${e}">${a}</button>`;
 const h=txt.replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,a,e)=>(n++,tb(a,e,1))).replace(/\(\((.+?)\|(.+?)\)\)/g,(m,a,e)=>tb(a,e,0));
@@ -169,9 +196,14 @@ view(`<div class="rounded-3xl bg-deep p-5 leading-9 text-lg border border-white/
 V.querySelectorAll('.t').forEach(b=>b.onclick=()=>{if(b.dataset.d||L<=0)return;b.dataset.d=1;
 if(b.dataset.k==='1'){b.classList.add('found');f++;hit(b.dataset.e);$('#c').textContent=`Ditemukan ${f} dari ${n}`;if(f===n)more(fin)}else{b.classList.add('bad');miss(b.dataset.e)}})}
 
-function gSeq(){let k=0;view(`<p class="mt-3">Susun langkah mengkritisi informasi dari yang pertama. Ketuk satu per satu.</p><ol id="o" class="my-3 space-y-2"></ol>
-<div class="grid gap-2">${shuf(ST4.map((s,i)=>[s[0],i])).map(([s,i])=>`<button data-i="${i}" class="${SE} text-left q">${s}</button>`).join('')}</div><div id="fb" role="status"></div>`);
-V.querySelectorAll('.q').forEach(b=>b.onclick=()=>{if(L<=0)return;if(+b.dataset.i===k){b.disabled=true;b.classList.add('found');$('#o').insertAdjacentHTML('beforeend',`<li class="rounded-xl bg-moss/20 p-3">${k+1}. ${b.textContent}</li>`);k++;hit('Tepat! Lanjutkan ke langkah berikutnya.');if(k===4)more(fin)}else miss('Belum waktunya. Petunjuk: '+ST4[k][1])})}
+function gSeq(){view(`<p class="mt-3">Seret langkah ke slot 1 sampai 4 (atau ketuk langkah, lalu ketuk slot). Tekan Periksa bila sudah lengkap.</p>
+<div class="grid gap-2 my-3">${[0,1,2,3].map(k=>`<div data-z="${k}" tabindex="0" role="button" aria-label="Slot ${k+1}" class="zone slot"><b class="text-2xl text-lamp">${k+1}</b></div>`).join('')}</div>
+<div data-z="t" id="tray" class="grid gap-2 rounded-2xl border-2 border-dashed border-[#7d6bff]/60 p-2">${shuf(ST4.map((x,i)=>[x[0],i])).map(([x,i])=>`<button data-d data-i="${i}" class="se rounded-2xl px-4 py-3 text-left">${x}</button>`).join('')}</div>
+<button id="ck" class="${PR} w-full mt-4">Periksa urutan</button><div id="fb" role="status"></div>`);
+dnd(V,(el,z)=>{const o=el.parentElement.closest('[data-z]');if(o&&o.dataset.z!=='t')delete o.dataset.full;if(z.dataset.z==='t')$('#tray').append(el);else{z.append(el);z.dataset.full=1}});
+$('#ck').onclick=()=>{if(L<=0)return;const sl=[...V.querySelectorAll('.slot')];if(sl.some(z=>!z.dataset.full)){fb('Isi dulu keempat slot.',0);return}
+let w=-1,okc=0;sl.forEach((z,k)=>{const c=z.querySelector('[data-d]');if(+c.dataset.i===k){okc++;c.classList.add('found');c.removeAttribute('data-d');c.onpointerdown=null}else{if(w<0)w=k;c.dataset.back=1}});
+if(okc===4){$('#ck').remove();hit('Urutan tepat! Prosedurmu sudah benar.');more(fin)}else{sl.forEach(z=>{const c=z.querySelector('[data-back]');if(c){c.removeAttribute('data-back');delete z.dataset.full;$('#tray').append(c)}});miss(`${okc} dari 4 langkah sudah tepat. Petunjuk untuk slot ${w+1}: ${ST4[w][1]}`)}}}
 
 function gQ(Qs=Q,end=fin,lb='Pesan berantai',ref=''){let i=0;(function n(){if(i===Qs.length)return end();const q=Qs[i];
 view(`<p class="opacity-70 mt-3">${lb} ${i+1} dari ${Qs.length}</p>${ref}<p class="my-3 text-lg font-semibold">${q[0]}</p><div class="grid gap-2">${q[1].map((o,k)=>`<button data-k="${k}" class="${SE} text-left a">${o}</button>`).join('')}</div><div id="fb" role="status"></div>`);
@@ -196,7 +228,8 @@ function say(ls,done){const me=tok={},sub=$('#sub'),an=$('#an');let i=0;(functio
 const t=ls[i++],t0=Date.now();sub.textContent=t;an.classList.add('talk');let f=0;
 const go=()=>{if(f++||me!==tok)return;an.classList.remove('talk');setTimeout(nx,Math.max(500,t.length*55-(Date.now()-t0)))};
 if(!S.mute&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,t.length*90+4000)}else setTimeout(go,t.length*55)})()}
-function gNews(){const vs=shuf(NW);let r=0;(function n(){if(r===vs.length)return fin();const v=vs[r++];
+function gNews(){sortBukti(vid)}
+function vid(){const vs=shuf(NW);let r=0;(function n(){if(r===vs.length)return fin();const v=vs[r++];
 view(`<p class="opacity-80 mt-3">Siaran ${r} dari ${vs.length} (video fiktif untuk latihan). Simak sumber, bukti, dan ajakannya.</p>
 <div class="relative mt-3 overflow-hidden rounded-3xl border-[3px] border-[#7d6bff]" style="aspect-ratio:16/10;background:radial-gradient(circle at 70% 20%,${v.c}88,#140a3a 70%)">${v.src?`<video id="vd" src="${v.src}" class="w-full h-full object-cover" playsinline></video>`:`<span class="absolute inset-0 flex items-center justify-center pb-10"><span id="an" class="inline-block">${orb(v.c,'🧑‍💼',100)}</span></span><span class="absolute top-2 left-2 rounded bg-ember px-2 text-xs font-bold text-white">● SIARAN AI (simulasi)</span><div class="absolute inset-x-0 bottom-9 bg-[#05021a]/85 px-3 py-1 text-sm"><b>${v.ch}</b><br>${v.h}</div><div id="sub" class="absolute inset-x-0 bottom-0 min-h-[2.2rem] bg-black/75 px-2 py-1 text-center text-sm"></div>`}</div>
 <div class="grid grid-cols-2 gap-3 mt-4"><button id="pl" class="${PR}">▶ Putar siaran</button><button id="sk" class="${SE}">Lewati ke soal</button></div>`);

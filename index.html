@@ -48,10 +48,10 @@ button:disabled{cursor:default}
 <body class="text-mist min-h-screen">
 <div aria-hidden="true"><i class="orb ring" style="--c:#ff8fab;width:120px;height:120px;left:-44px;top:150px"></i><i class="orb" style="--c:#4cc9f0;width:80px;height:80px;right:-26px;top:300px;animation-delay:-2s"></i><i class="orb" style="--c:#ffd166;width:64px;height:64px;left:6%;bottom:70px;animation-delay:-4s"></i><i class="orb ring" style="--c:#8ac926;width:100px;height:100px;right:-38px;bottom:-10px;animation-delay:-1s"></i><i class="orb" style="--c:#b388ff;width:50px;height:50px;right:14%;top:80px;animation-delay:-3s"></i></div>
 <header class="sticky top-0 z-20 w-full bg-ink/95 backdrop-blur border-b-[3px] border-[#7d6bff] shadow-[0_4px_0_#05021a]" style="padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)">
-  <div class="mx-auto flex max-w-xl md:max-w-3xl items-center justify-between gap-2 px-4 py-2">
-    <div class="flex min-w-0 items-center gap-2"><span class="text-2xl sm:text-3xl" aria-hidden="true">🕵️</span><div class="fd font-extrabold text-lamp leading-tight text-sm sm:text-xl">Detektif<br class="sm:hidden"> Cipeuteuy</div></div>
-    <div id="hud" class="flex items-center gap-2 sm:gap-3 rounded-full border border-[#7d6bff]/60 bg-black/30 px-3 py-1 text-xs sm:text-base font-bold" aria-live="off"></div>
-    <div class="flex gap-1.5">
+  <div class="mx-auto flex flex-wrap max-w-xl md:max-w-3xl items-center justify-between gap-x-2 gap-y-1 px-4 py-2">
+    <div class="flex min-w-0 flex-1 items-center gap-2 sm:flex-none"><span class="text-2xl sm:text-3xl" aria-hidden="true">🕵️</span><div class="fd font-extrabold text-lamp leading-tight text-sm sm:text-xl">Detektif<br class="sm:hidden"> Cipeuteuy</div></div>
+    <div id="hud" class="order-last flex w-full items-center justify-center gap-3 sm:order-none sm:w-auto rounded-full border border-[#7d6bff]/60 bg-black/30 px-3 py-1 text-xs sm:text-base font-bold" aria-live="off"></div>
+    <div class="flex shrink-0 gap-1.5">
       <button id="bs" aria-label="Aktif atau matikan suara" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">🔊</button>
       <button id="bh" aria-label="Aktif atau matikan getar" class="rounded-lg bg-deep min-h-[44px] min-w-[44px] text-xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-lamp">📳</button>
     </div>
